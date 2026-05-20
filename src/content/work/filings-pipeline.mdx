@@ -1,0 +1,12 @@
+---
+title: ASX Filings Pipeline
+subtitle: Daily PDF ingest, LLM extraction, and analytics frontend for a Perth capital management firm.
+stack: [Python, TypeScript, Next.js, Postgres, Anthropic Batch API]
+date: 2025-09
+featured: false
+order: 1
+---
+
+A daily data pipeline at a Perth capital management firm. Each day it ingests new filings published to the ASX, pulls text out of the PDFs, and submits batched jobs to the Anthropic Batch API for structured extraction. The structured output lands in Postgres alongside a point-in-time market history that handles the messy edges of historical market data (ticker changes, delistings, sector reclassifications) without rewriting the past.
+
+Most of the design work sits on the extraction side: schemas the model can fill reliably, validation that catches both type-level mistakes and semantic drift across runs, and keeping outputs stable when the same document passes through again. A Next.js frontend on top gives the team cross-company comparisons or single-company histories without losing temporal context. Choosing batch over real-time inference traded latency for cost; the daily cadence makes the latency a non-issue.
