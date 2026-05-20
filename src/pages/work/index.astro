@@ -23,8 +23,12 @@ const sorted = work.sort((a, b) => a.data.order - b.data.order);
                 <a href={withBase(`/work/${entry.id}`)}>{entry.data.title}</a>
               </h3>
               <p>{entry.data.subtitle}</p>
-              <span class="meta">
-                {entry.data.stack.join(" · ")} · {entry.data.date}
+              <span class="meta role-line">
+                {entry.data.role} · {entry.data.company} · {entry.data.date}
+                {entry.data.endDate ? ` – ${entry.data.endDate}` : " – present"}
+              </span>
+              <span class="meta stack-line">
+                {entry.data.stack.join(" · ")}
               </span>
             </li>
           ))}
@@ -75,5 +79,13 @@ const sorted = work.sort((a, b) => a.data.order - b.data.order);
     font-size: 16px;
     color: var(--ink-soft);
     margin-bottom: var(--space-xs);
+  }
+  .role-line {
+    display: block;
+    margin-bottom: 2px;
+  }
+  .stack-line {
+    display: block;
+    color: var(--ink-muted);
   }
 </style>

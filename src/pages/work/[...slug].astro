@@ -25,7 +25,11 @@ const { Content } = await render(entry);
       <h1 class="display">{entry.data.title}</h1>
       <p class="tag">{entry.data.subtitle}</p>
       <p class="meta case-meta">
-        {entry.data.stack.join(" · ")} · {entry.data.date}
+        {entry.data.role} · {entry.data.company} · {entry.data.date}
+        {entry.data.endDate ? ` – ${entry.data.endDate}` : " – present"}
+      </p>
+      <p class="meta case-stack">
+        {entry.data.stack.join(" · ")}
       </p>
     </header>
 
@@ -53,6 +57,10 @@ const { Content } = await render(entry);
     margin-bottom: var(--space-l);
   }
   .case-meta {
+    color: var(--ink-soft);
+    margin-bottom: 2px;
+  }
+  .case-stack {
     color: var(--ink-muted);
   }
   .case-footer {
