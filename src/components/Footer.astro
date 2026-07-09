@@ -11,6 +11,16 @@ const year = new Date().getFullYear();
       <a href="https://github.com/ShayneJG">GitHub</a>
       <span class="sep">·</span>
       <a href="https://www.linkedin.com/in/shayne-geilman-b0731a96/">LinkedIn</a>
+      <span class="play-wrap">
+        <span class="sep">·</span>
+        <button
+          id="marginalia-btn"
+          class="play-btn"
+          type="button"
+          aria-label="Play marginalia, a small platformer hidden in this site"
+          >play</button
+        >
+      </span>
     </div>
   </div>
 </footer>
@@ -47,6 +57,32 @@ const year = new Date().getFullYear();
     align-items: center;
     gap: var(--space-s);
   }
+  /* The game needs a keyboard, so the button only exists for
+     fine-pointer devices at desktop widths. */
+  .play-wrap {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) and (min-width: 720px) {
+    .play-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-s);
+    }
+  }
+  .play-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: color 150ms ease-out;
+  }
+  .play-btn:hover {
+    color: var(--accent);
+  }
   @media (max-width: 720px) {
     .footer-inner {
       flex-direction: column;
@@ -55,3 +91,11 @@ const year = new Date().getFullYear();
     }
   }
 </style>
+
+<script>
+  const btn = document.getElementById("marginalia-btn");
+  btn?.addEventListener("click", async () => {
+    const game = await import("../lib/game/marginalia");
+    game.toggle();
+  });
+</script>
